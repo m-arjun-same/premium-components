@@ -1,1 +1,1 @@
-var e=`/assets/bolt-logo-DmqWnv7f.png`;export{e as t};
+var e=`/premium-components/assets/bolt-logo-DmqWnv7f.png`;export{e as t};

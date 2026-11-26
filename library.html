@@ -40,6 +40,7 @@
 <main>
   <div class="count" id="count">Loading…</div>
   <div class="grid" id="grid"></div>
+  <button id="more" style="display:none;margin:22px auto;padding:12px 34px;border-radius:10px;border:1px solid #33333b;background:#fff;color:#111;font-size:15px;font-weight:600;cursor:pointer">Show more</button>
 </main>
 <div id="modal"><div class="box">
   <button class="x" id="close">✕ Close</button>
@@ -47,24 +48,25 @@
   <h2 id="mTitle"></h2><p id="mMeta"></p>
 </div></div>
 <script>
-let DATA=[];
-const grid=document.getElementById('grid'), count=document.getElementById('count');
+let DATA=[], shown=0; const STEP=60;
+const grid=document.getElementById('grid'), count=document.getElementById('count'), more=document.getElementById('more');
 fetch('library-data.json').then(r=>r.json()).then(d=>{DATA=d;render();});
+more.onclick=render;
 function render(){
-  count.textContent=DATA.length+' designs — tap any card to see it full';
-  grid.innerHTML=DATA.map((x,i)=>{
-    const media=x.img?`<img loading="lazy" src="${x.img}" alt="">`:`<div class="noimg">${x.title}<br>(no public preview)</div>`;
-    return `<div class="card" data-i="${i}">
-      <div class="thumb">${media}<span class="badge ${x.free?'free':'prem'}">${x.free?'FREE':'PREMIUM'}</span></div>
-      <div class="meta"><b>${x.title}</b><small>${x.cat}</small></div></div>`;
-  }).join('');
-  grid.querySelectorAll('.card').forEach(c=>{
-    const x=DATA[+c.dataset.i], v=c.querySelector('.thumb');
-    if(x.vid && x.vid.endsWith('.mp4')){
-      c.onmouseenter=()=>{v.querySelector('img')?.remove(); if(!v.querySelector('video')){const el=document.createElement('video');el.src=x.vid;el.muted=true;el.loop=true;el.autoplay=true;el.playsInline=true;v.prepend(el);}};
-      c.onmouseleave=()=>{v.querySelector('video')?.remove(); if(x.img&&!v.querySelector('img')){const im=document.createElement('img');im.src=x.img;v.prepend(im);}};
-    }
+  const batch=DATA.slice(shown, shown+STEP); shown+=batch.length;
+  count.textContent=DATA.length+' designs — tap any card to see it full · showing '+shown;
+  more.style.display = shown<DATA.length ? 'block':'none';
+  batch.forEach((x)=>{
+    const i=DATA.indexOf(x);
+    let media;
+    if(x.img) media=`<img loading="lazy" src="${x.img}" alt="">`;
+    else if(x.vid && x.vid.endsWith('.mp4')) media=`<video src="${x.vid}" muted loop playsinline autoplay preload="metadata"></video>`;
+    else media=`<div class="noimg">${x.title}<br>(no public preview)</div>`;
+    const c=document.createElement('div'); c.className='card';
+    c.innerHTML=`<div class="thumb">${media}<span class="badge ${x.free?'free':'prem'}">${x.free?'FREE':'PREMIUM'}</span></div>
+      <div class="meta"><b>${x.title}</b><small>${x.cat}</small></div>`;
     c.onclick=()=>openModal(x);
+    grid.appendChild(c);
   });
 }
 function openModal(x){

@@ -1,1 +1,1 @@
-var e=`/assets/design-rocket-logo-B1H_9X4w.png`;export{e as t};
+var e=`/premium-components/assets/design-rocket-logo-B1H_9X4w.png`;export{e as t};

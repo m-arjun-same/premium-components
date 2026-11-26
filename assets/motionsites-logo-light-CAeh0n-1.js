@@ -1,1 +1,1 @@
-var e=`/assets/motionsites-logo-light-BXmSBetN.png`;export{e as t};
+var e=`/premium-components/assets/motionsites-logo-light-BXmSBetN.png`;export{e as t};
