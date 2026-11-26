@@ -1,0 +1,1 @@
+var e=`/assets/motionsites-logo-D88wrm0L.png`;export{e as t};

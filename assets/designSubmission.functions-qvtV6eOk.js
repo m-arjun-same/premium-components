@@ -1,0 +1,1 @@
+import{t as e}from"./createServerFn-8RrgFs7O.js";import{Y as t}from"./index-fm8ofQa6.js";var n=e({method:`POST`}).handler(t(`696ac407b2da06d1a3a4dca92e8d301d8096750889afd0aa34b22907a64bb6f5`)),r=e({method:`POST`}).handler(t(`60f8efb1dc5e41e4b1622552d2d74e95878ede950710e0f15c6408b8e6c668a6`));export{n as fetchPostPreview,r as fetchXAvatar};

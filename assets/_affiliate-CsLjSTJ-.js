@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-Cltr0gcK.js";import{m as t}from"./index-fm8ofQa6.js";var n=e(),r=()=>(0,n.jsx)(t,{to:`/affiliate-dashboard`,replace:!0});export{r as component};

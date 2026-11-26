@@ -1,0 +1,1 @@
+import{t as e}from"./Legal-ClIxH6fR.js";var t=e;export{t as component};

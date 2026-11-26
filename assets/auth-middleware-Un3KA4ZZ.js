@@ -1,0 +1,1 @@
+import{q as e}from"./index-fm8ofQa6.js";var t=e({type:`function`});export{t};

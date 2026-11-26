@@ -1,0 +1,1 @@
+import{t as e}from"./createServerFn-8RrgFs7O.js";import{Y as t}from"./index-fm8ofQa6.js";var n=e({method:`POST`}).handler(t(`e60100fd6bcaf233dfc8817fc77a00c2414e489105dc1f10f40e28125154a62c`));export{n as createManusLink};
