@@ -59,7 +59,7 @@
 <script>
 let DATA=[], shown=0; const STEP=60;
 const grid=document.getElementById('grid'), count=document.getElementById('count'), more=document.getElementById('more');
-fetch('library-data.json').then(r=>r.json()).then(d=>{DATA=d;render();});
+fetch('library-data.json?v=4dc5719').then(r=>r.json()).then(d=>{DATA=d;render();});
 more.onclick=render;
 function render(){
   const batch=DATA.slice(shown, shown+STEP); shown+=batch.length;
