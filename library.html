@@ -3,26 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Premium Components — Library</title>
+<title>Premium Components — MotionSites Library</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0e0e11;color:#f2f2f4}
-  header{padding:18px 20px 6px}
-  h1{font-size:22px}
-  h1 span{color:#8b8b96;font-weight:400;font-size:15px}
-  a.home{color:#9a9aa4;font-size:13px}
-  main{padding:14px 20px 20px}
+  header{padding:22px 20px 8px;max-width:1280px;margin:0 auto}
+  h1{font-size:26px}
+  h1 span{color:#8b8b96;font-weight:400;font-size:16px}
+  .sub{color:#9a9aa4;font-size:14.5px;margin-top:6px;line-height:1.5}
+  nav{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+  nav a{color:#cfcfd6;text-decoration:none;border:1px solid #33333b;background:#17171c;padding:6px 13px;border-radius:999px;font-size:13px}
+  main{padding:14px 20px 26px;max-width:1280px;margin:0 auto}
   .count{color:#8b8b96;font-size:14px;margin-bottom:14px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
   .card{background:#17171c;border:1px solid #26262c;border-radius:14px;overflow:hidden;cursor:pointer}
-  .thumb{aspect-ratio:16/10;background:#1e1e24;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-  .thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
-  .thumb .noimg{color:#55555f;font-size:13px;padding:12px;text-align:center}
+  .thumb{aspect-ratio:16/10;background:#1e1e24;position:relative;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .noimg{color:#55555f;font-size:13px;padding:12px;text-align:center;height:100%;display:flex;align-items:center;justify-content:center}
   .badge{position:absolute;top:8px;left:8px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
   .free{background:#22c55e;color:#06240f}.prem{background:#f5c542;color:#2a2000}
+  .play{position:absolute;right:8px;bottom:8px;background:#000a;color:#fff;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700}
   .meta{padding:11px 13px}
   .meta b{font-size:14.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .meta small{color:#8b8b96;font-size:12.5px}
+  #more{display:none;margin:22px auto;padding:12px 34px;border-radius:10px;border:1px solid #33333b;background:#fff;color:#111;font-size:15px;font-weight:600;cursor:pointer}
   #modal{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
   #modal.open{display:flex}
   #modal .box{max-width:960px;width:100%}
@@ -34,13 +38,18 @@
 </head>
 <body>
 <header>
-  <h1>Premium Components <span>— all designs, one simple list</span></h1>
-  <div style="margin-top:8px"><a class="home" href="./index.html">← Mirror home</a></div>
+  <h1>Premium Components <span>— MotionSites library</span></h1>
+  <p class="sub">Every design from MotionSites, arranged in one simple list. Tap any card to see its full preview.</p>
+  <nav>
+    <a href="backgrounds/">Backgrounds</a><a href="3d-websites/">3D Websites</a><a href="sections/">Sections</a>
+    <a href="apps/">Apps</a><a href="templates/">Templates</a><a href="academy/">Academy</a>
+    <a href="mcp/">MCP</a><a href="unlimited/">Unlimited</a>
+  </nav>
 </header>
 <main>
   <div class="count" id="count">Loading…</div>
   <div class="grid" id="grid"></div>
-  <button id="more" style="display:none;margin:22px auto;padding:12px 34px;border-radius:10px;border:1px solid #33333b;background:#fff;color:#111;font-size:15px;font-weight:600;cursor:pointer">Show more</button>
+  <button id="more">Show more</button>
 </main>
 <div id="modal"><div class="box">
   <button class="x" id="close">✕ Close</button>
@@ -56,14 +65,11 @@ function render(){
   const batch=DATA.slice(shown, shown+STEP); shown+=batch.length;
   count.textContent=DATA.length+' designs — tap any card to see it full · showing '+shown;
   more.style.display = shown<DATA.length ? 'block':'none';
-  batch.forEach((x)=>{
-    const i=DATA.indexOf(x);
-    let media;
-    if(x.img) media=`<img loading="lazy" src="${x.img}" alt="">`;
-    else if(x.vid && x.vid.endsWith('.mp4')) media=`<video src="${x.vid}" muted loop playsinline autoplay preload="metadata"></video>`;
-    else media=`<div class="noimg">${x.title}<br>(no public preview)</div>`;
+  batch.forEach(x=>{
     const c=document.createElement('div'); c.className='card';
-    c.innerHTML=`<div class="thumb">${media}<span class="badge ${x.free?'free':'prem'}">${x.free?'FREE':'PREMIUM'}</span></div>
+    const media = x.thumb ? `<img loading="lazy" src="${x.thumb}" alt="">`
+      : `<div class="noimg">${x.title}<br>(no public preview)</div>`;
+    c.innerHTML=`<div class="thumb">${media}<span class="badge ${x.free?'free':'prem'}">${x.free?'FREE':'PREMIUM'}</span>${x.vid?'<span class="play">▶ VIDEO</span>':''}</div>
       <div class="meta"><b>${x.title}</b><small>${x.cat}</small></div>`;
     c.onclick=()=>openModal(x);
     grid.appendChild(c);
@@ -71,9 +77,9 @@ function render(){
 }
 function openModal(x){
   const m=document.getElementById('modal');
-  document.getElementById('mMedia').innerHTML = x.vid&&x.vid.endsWith('.mp4')
-    ? `<video src="${x.vid}" autoplay muted loop playsinline controls></video>`
-    : x.img?`<img src="${x.img}">`:'';
+  document.getElementById('mMedia').innerHTML = x.vid
+    ? `<video src="${x.vid}" autoplay muted loop playsinline controls poster="${x.thumb||''}"></video>`
+    : x.img ? `<img src="${x.img}">` : '';
   document.getElementById('mTitle').textContent=x.title;
   document.getElementById('mMeta').textContent=x.cat+' · '+(x.free?'Free':'Premium')+' · '+x.id;
   m.classList.add('open');
