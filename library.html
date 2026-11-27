@@ -34,6 +34,8 @@
   #modal h2{margin:12px 2px 4px;font-size:19px}
   #modal p{color:#9a9aa4;font-size:14px;margin:0 2px}
   #modal .x{float:right;background:#26262c;color:#fff;border:0;border-radius:8px;padding:7px 13px;cursor:pointer;font-size:14px}
+#modal pre{background:#0b0b10;border:1px solid #23232c;border-radius:10px;padding:12px;overflow:auto;max-height:38vh;font-size:12.5px;line-height:1.55;color:#d6d6e2;white-space:pre-wrap;word-break:break-word;text-align:left}
+#mCopy{margin-top:8px;background:#7dd3fc;color:#08131c;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer}
 </style>
 </head>
 <body>
@@ -55,11 +57,12 @@
   <button class="x" id="close">✕ Close</button>
   <div id="mMedia"></div>
   <h2 id="mTitle"></h2><p id="mMeta"></p>
+  <div id="mPromptWrap"><h3 style="margin:14px 0 8px;font-size:13px;letter-spacing:.12em;color:#9a9aad">PROMPT</h3><pre id="mPrompt"></pre><button id="mCopy">Copy prompt</button></div>
 </div></div>
 <script>
 let DATA=[], shown=0; const STEP=60;
 const grid=document.getElementById('grid'), count=document.getElementById('count'), more=document.getElementById('more');
-fetch('library-data.json?v=4dc5719').then(r=>r.json()).then(d=>{DATA=d;render();});
+fetch('library-data.json?v=52b3465p').then(r=>r.json()).then(d=>{DATA=d;render();});
 more.onclick=render;
 function render(){
   const batch=DATA.slice(shown, shown+STEP); shown+=batch.length;
@@ -82,6 +85,9 @@ function openModal(x){
     : x.img ? `<img src="${x.img}">` : '';
   document.getElementById('mTitle').textContent=x.title;
   document.getElementById('mMeta').textContent=x.cat+' · '+(x.free?'Free':'Premium')+' · '+x.id;
+  const pw=document.getElementById('mPromptWrap'), pp=document.getElementById('mPrompt');
+  if(x.prompt){pw.style.display='';pp.textContent=x.prompt;document.getElementById('mCopy').onclick=()=>{navigator.clipboard.writeText(x.prompt).then(()=>{const b=document.getElementById('mCopy');b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy prompt',1500)}).catch(()=>{})};}
+  else{pw.style.display='';pp.textContent='Prompt not in MotionSites public data — this one is locked on their site (paid). Preview above is complete.';document.getElementById('mCopy').onclick=null;}
   m.classList.add('open');
 }
 document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('open');
